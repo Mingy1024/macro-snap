@@ -1,0 +1,7 @@
+# 把這個檔複製成 .dev.vars（本地開發用），填入你的金鑰。
+# .dev.vars 已被 .gitignore 忽略，不會被提交。
+# 正式部署時改用：wrangler secret put LINE_CHANNEL_SECRET 等指令。
+
+LINE_CHANNEL_SECRET=your_line_channel_secret
+LINE_CHANNEL_ACCESS_TOKEN=your_line_channel_access_token
+GEMINI_API_KEY=your_gemini_api_key

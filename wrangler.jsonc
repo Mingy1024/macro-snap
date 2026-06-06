@@ -1,0 +1,28 @@
+{
+  // Cloudflare Workers 設定檔。詳見 https://developers.cloudflare.com/workers/wrangler/configuration/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "macro-snap",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "observability": { "enabled": true },
+
+  // D1 資料庫繫結。建立資料庫後（見 README），把 database_id 換成你的。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "macrosnap_db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+
+  // 定時提醒：每 15 分鐘檢查一次有沒有到提醒時間的使用者。
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+
+  // 非機密設定。機密（LINE/Gemini 金鑰）請用 `wrangler secret put` 或本地 .dev.vars，不要寫在這裡。
+  "vars": {
+    // 本地時區與 UTC 的分鐘差，台灣 = +8 小時 = 480。
+    "TZ_OFFSET_MINUTES": "480"
+  }
+}
